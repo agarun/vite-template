@@ -22,7 +22,7 @@ function RootLayout() {
       <main>
         <Outlet />
       </main>
-      {import.meta.env.DEV ? (
+      {import.meta.env.MODE === 'development' ? (
         <>
           <ReactQueryDevtools buttonPosition="bottom-left" />
           <TanStackRouterDevtools position="bottom-right" />

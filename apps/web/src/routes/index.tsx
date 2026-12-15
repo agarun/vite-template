@@ -1,6 +1,14 @@
 import { Button, Dialog, DialogClose } from '@starter/ui';
+import { space } from '@starter/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
+
+const styles = stylex.create({
+  actions: {
+    marginTop: space.lg,
+  },
+});
 
 export const stackInfoQueryOptions = queryOptions({
   queryKey: ['stack-info'],
@@ -31,18 +39,21 @@ function HomePage() {
           <li>Tooling: {data.tooling}</li>
         </ul>
       ) : null}
-      <Dialog
-        description="Dialog primitive built with Base UI and styled with StyleX."
-        title="UI Library"
-        trigger={<Button variant="secondary">Open dialog</Button>}
-      >
-        <DialogClose render={<Button>Close</Button>} />
-      </Dialog>
+      <div {...stylex.props(styles.actions)}>
+        <Dialog
+          description="Dialog primitive built with Base UI and styled with StyleX."
+          title="UI Library"
+          trigger={<Button variant="secondary">Open dialog</Button>}
+        >
+          <DialogClose render={<Button>Close</Button>} />
+        </Dialog>
+      </div>
     </section>
   );
 }
 
 export const Route = createFileRoute('/')({
-  loader: ({ context }) => context.queryClient.ensureQueryData(stackInfoQueryOptions),
+  loader: ({ context }) =>
+    context.queryClient.query({ ...stackInfoQueryOptions, staleTime: 'static' }),
   component: HomePage,
 });

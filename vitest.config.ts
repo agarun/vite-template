@@ -1,21 +1,9 @@
-import stylex from '@stylexjs/unplugin/vite';
+import { createStylexPlugin } from '@starter/config';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [
-    stylex({
-      dev: true,
-      runtimeInjection: true,
-      useCSSLayers: false,
-      unstable_moduleResolution: {
-        type: 'commonJS',
-        rootDir: import.meta.dirname,
-        themeFileExtension: '.stylex',
-      },
-    }),
-    react(),
-  ],
+  plugins: [createStylexPlugin({ dev: true, runtimeInjection: true }), react()],
   test: {
     clearMocks: true,
     environment: 'happy-dom',

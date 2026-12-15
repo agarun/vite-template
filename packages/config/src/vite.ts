@@ -10,6 +10,11 @@ export interface AppViteConfig {
   port?: number;
 }
 
+export interface StylexPluginOptions {
+  dev?: boolean;
+  runtimeInjection?: boolean;
+}
+
 const MONOREPO_ROOT = resolve(import.meta.dirname, '../../..');
 
 const VENDOR_CHUNK_GROUPS = [
@@ -24,6 +29,22 @@ const VENDOR_CHUNK_GROUPS = [
   },
 ];
 
+export function createStylexPlugin({
+  dev = false,
+  runtimeInjection = false,
+}: StylexPluginOptions = {}): PluginOption {
+  return stylex({
+    dev,
+    runtimeInjection,
+    useCSSLayers: false,
+    unstable_moduleResolution: {
+      type: 'commonJS',
+      rootDir: MONOREPO_ROOT,
+      themeFileExtension: '.stylex',
+    },
+  });
+}
+
 export function createAppViteConfig({
   apiTarget,
   define,
@@ -33,16 +54,7 @@ export function createAppViteConfig({
   return defineConfig(({ mode }) => ({
     ...(define ? { define } : {}),
     plugins: [
-      stylex({
-        dev: mode === 'development',
-        runtimeInjection: false,
-        useCSSLayers: false,
-        unstable_moduleResolution: {
-          type: 'commonJS',
-          rootDir: MONOREPO_ROOT,
-          themeFileExtension: '.stylex',
-        },
-      }),
+      createStylexPlugin({ dev: mode === 'development', runtimeInjection: false }),
       ...plugins,
       react(),
     ],

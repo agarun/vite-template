@@ -6,7 +6,10 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./tokens": "./src/tokens.stylex.ts"
+    "./tokens.stylex": "./src/tokens.stylex.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "catalog:",

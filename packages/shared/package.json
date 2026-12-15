@@ -7,6 +7,9 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit"
+  },
   "devDependencies": {
     "@starter/config": "workspace:",
     "typescript": "catalog:"

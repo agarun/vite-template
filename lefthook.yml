@@ -1,11 +1,11 @@
 pre-commit:
-  parallel: true
+  parallel: false
   jobs:
     - name: oxlint
       glob: '*.{js,jsx,ts,tsx,mjs,cjs}'
-      run: pnpm exec oxlint --fix {staged_files}
+      run: pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     - name: oxfmt
       glob: '*.{js,jsx,ts,tsx,mjs,cjs,json,md,yaml,yml,toml,css,html}'
-      run: pnpm exec oxfmt {staged_files}
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true

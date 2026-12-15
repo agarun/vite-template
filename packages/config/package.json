@@ -6,11 +6,19 @@
   "exports": {
     ".": "./src/vite.ts",
     "./tsconfig.base.json": "./tsconfig.base.json",
-    "./tsconfig.react.json": "./tsconfig.react.json"
+    "./tsconfig.react.json": "./tsconfig.react.json",
+    "./tsconfig.test.json": "./tsconfig.test.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@stylexjs/unplugin": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "catalog:"
   }
 }

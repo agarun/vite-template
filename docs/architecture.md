@@ -30,6 +30,6 @@ docs/
 ## Frontend Data, Routing & Styling
 
 - File-based routing in `apps/web/src/routes/` is compiled into `apps/web/src/routeTree.gen.ts` by `@tanstack/router-plugin/vite` with automatic route code splitting.
-- A single `QueryClient` instance is created in `apps/web/src/router.tsx` and passed into TanStack Router's route context so route loaders can prefetch via `context.queryClient.ensureQueryData(...)`.
+- A single `QueryClient` instance is created in `apps/web/src/router.tsx` and passed into TanStack Router's route context so route loaders can prefetch via `context.queryClient.query({ ...options, staleTime: 'static' })`.
 - UI components in `packages/ui` use `@base-ui/react` for accessible headless behavior and `@stylexjs/stylex` for zero-runtime atomic CSS, compiled via `@stylexjs/unplugin/vite` in `packages/config/src/vite.ts`.
 - Production builds use Vite 8 (Rolldown) with explicit vendor chunk groups (`vendor-react`, `vendor-tanstack`, `vendor-stylex`).

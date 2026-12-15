@@ -233,9 +233,9 @@ importers:
 
   .:
     devDependencies:
-      '@stylexjs/unplugin':
-        specifier: 'catalog:'
-        version: 0.19.2(unplugin@2.3.11)
+      '@starter/config':
+        specifier: 'workspace:'
+        version: link:packages/config
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -342,6 +342,13 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   packages/shared:
     devDependencies:

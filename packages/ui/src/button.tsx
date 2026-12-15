@@ -1,12 +1,15 @@
 import { Button as BaseButton } from '@base-ui/react/button';
 import * as stylex from '@stylexjs/stylex';
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentProps } from 'react';
 import { colors, radius, space } from './tokens.stylex';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'sm' | 'md';
 
-export interface ButtonProps extends Omit<ComponentPropsWithoutRef<typeof BaseButton>, 'style'> {
+export interface ButtonProps extends Omit<
+  ComponentProps<typeof BaseButton>,
+  'className' | 'style'
+> {
   size?: ButtonSize;
   style?: stylex.StyleXStyles;
   variant?: ButtonVariant;
@@ -26,34 +29,25 @@ const styles = stylex.create({
     cursor: 'pointer',
     transitionProperty: 'opacity, background-color, border-color',
     transitionDuration: '120ms',
-    ':disabled': {
-      opacity: 0.5,
-      cursor: 'not-allowed',
-    },
+  },
+  disabled: {
+    opacity: 0.5,
+    cursor: 'not-allowed',
   },
   primary: {
     backgroundColor: colors.accent,
     borderColor: colors.accent,
     color: colors.accentText,
-    ':hover': {
-      opacity: 0.88,
-    },
   },
   secondary: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
     color: colors.text,
-    ':hover': {
-      opacity: 0.85,
-    },
   },
   ghost: {
     backgroundColor: 'transparent',
     borderColor: 'transparent',
     color: colors.text,
-    ':hover': {
-      backgroundColor: colors.surface,
-    },
   },
   sm: {
     fontSize: '0.875rem',
@@ -67,7 +61,29 @@ const styles = stylex.create({
   },
 });
 
+const hoverStyles = stylex.create({
+  primary: {
+    opacity: {
+      default: null,
+      ':hover': 0.88,
+    },
+  },
+  secondary: {
+    opacity: {
+      default: null,
+      ':hover': 0.85,
+    },
+  },
+  ghost: {
+    backgroundColor: {
+      default: null,
+      ':hover': colors.surface,
+    },
+  },
+});
+
 export function Button({
+  disabled,
   size = 'md',
   style,
   type = 'button',
@@ -77,7 +93,15 @@ export function Button({
   return (
     <BaseButton
       {...props}
-      {...stylex.props(styles.base, styles[variant], styles[size], style)}
+      {...stylex.props(
+        styles.base,
+        styles[variant],
+        !disabled && hoverStyles[variant],
+        disabled && styles.disabled,
+        styles[size],
+        style
+      )}
+      disabled={disabled}
       type={type}
     />
   );
