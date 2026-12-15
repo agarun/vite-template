@@ -1,0 +1,37 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+allowBuilds:
+  lefthook: true
+
+blockExoticSubdeps: true
+minimumReleaseAge: 1440
+trustPolicy: no-downgrade
+
+catalog:
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  '@types/react': ^19.3.4
+  '@types/react-dom': ^19.3.0
+  '@base-ui/react': ^1.9.0
+  '@stylexjs/stylex': ^0.19.2
+  '@stylexjs/unplugin': ^0.19.2
+  '@tanstack/react-query': ^5.108.7
+  '@tanstack/react-query-devtools': ^5.108.7
+  '@tanstack/react-router': ^1.171.0
+  '@tanstack/react-router-devtools': ^1.167.5
+  '@tanstack/router-plugin': ^1.170.1
+  '@vitejs/plugin-react': ^6.3.1
+  typescript: ^7.0.2
+  vite: ^8.4.4
+
+minimumReleaseAgeExclude:
+  - '@turbo/darwin-64@2.11.15'
+  - '@turbo/darwin-arm64@2.11.15'
+  - '@turbo/linux-64@2.11.15'
+  - '@turbo/linux-arm64@2.11.15'
+  - '@turbo/windows-64@2.11.15'
+  - '@turbo/windows-arm64@2.11.15'
+  - turbo@2.11.15
+  - vite@8.4.4
