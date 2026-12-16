@@ -22,19 +22,20 @@ The web app runs at `http://localhost:5173`.
 
 ## Commands
 
-| Command                  | Purpose                                               |
-| ------------------------ | ----------------------------------------------------- |
-| `pnpm dev`               | Run apps in development mode via Turborepo            |
-| `pnpm build`             | Typecheck and build all workspaces                    |
-| `pnpm test`              | Run Vitest suite in `tests/`                          |
-| `pnpm vitest run <path>` | Run a single test file                                |
-| `pnpm test:watch`        | Run Vitest in watch mode                              |
-| `pnpm lint`              | Run `oxlint` across the repo                          |
-| `pnpm lint:fix`          | Auto-fix lint issues with `oxlint --fix`              |
-| `pnpm format`            | Format files with `oxfmt`                             |
-| `pnpm format:check`      | Check formatting without modifying files              |
-| `pnpm typecheck`         | Run TypeScript (`tsc --noEmit`) across the workspace  |
-| `pnpm verify`            | Full gate: lint, format check, typecheck, test, build |
+| Command                  | Purpose                                                          |
+| ------------------------ | ---------------------------------------------------------------- |
+| `pnpm dev`               | Run apps in development mode via Turborepo                       |
+| `pnpm build`             | Typecheck and build all workspaces                               |
+| `pnpm test`              | Run Vitest suite in `tests/`                                     |
+| `pnpm vitest run <path>` | Run a single test file                                           |
+| `pnpm test:watch`        | Run Vitest in watch mode                                         |
+| `pnpm lint`              | Run `oxlint` across the repo                                     |
+| `pnpm lint:fix`          | Auto-fix lint issues with `oxlint --fix`                         |
+| `pnpm format`            | Format files with `oxfmt`                                        |
+| `pnpm format:check`      | Check formatting without modifying files                         |
+| `pnpm docs:lint`         | Check Markdown links and `docs/README.md` index                  |
+| `pnpm typecheck`         | Run TypeScript (`tsc --noEmit`) across the workspace             |
+| `pnpm verify`            | Full gate: lint, format check, typecheck, docs:lint, test, build |
 
 ## Structure
 

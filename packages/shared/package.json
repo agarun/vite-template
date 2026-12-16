@@ -1,5 +1,5 @@
 {
-  "name": "@starter/shared",
+  "name": "@myorg/shared",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit"
   },
   "devDependencies": {
-    "@starter/config": "workspace:",
+    "@myorg/config": "workspace:",
     "typescript": "catalog:"
   }
 }

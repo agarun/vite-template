@@ -1,4 +1,4 @@
 {
-  "extends": "@starter/config/tsconfig.react.json",
+  "extends": "@myorg/config/tsconfig.react.json",
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

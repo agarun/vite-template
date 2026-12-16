@@ -12,18 +12,23 @@ Detailed rules for AI coding agents working in this repository. [`AGENTS.md`](..
 
 ## Frontend Testing
 
-- Keep frontend tests lean. Prefer unit tests for pure utilities, data transforms, custom hooks, and non-trivial state logic.
+- Keep frontend tests lean. Prefer unit tests only for pure utilities, data transforms, custom hooks, and non-trivial state logic.
 - Add component or route tests only for high-value user flows and real regressions. Do not test static markup, CSS classes, third-party library internals, or mirror every component 1:1 with a test file.
 - Test user-visible behavior, not implementation details. Do not add test-only props or production seams.
-- Run a single test file (`pnpm vitest run <path>`) while iterating; run `pnpm verify` once before finishing code changes (skip for docs-only edits).
+- Run a single test file (`pnpm vitest run <path>`) while iterating; run `pnpm verify` once before finishing code changes.
+- Verification scope: skip `pnpm verify` for comment-only edits; for Markdown-only edits, run `pnpm docs:lint` only. When a check fails, paste the failure output verbatim instead of summarizing it.
 
 ## Writing Durable Docs
 
 - Record constraints, invariants, gotchas, and decisions with their rationale.
+- Back rules and gotchas with the command, incident, or commit that proved them, and record what worked and what failed.
 - Quote exact commands, flags, paths, and limits.
+- Include a `## Revisit when` section in ADRs (`docs/decisions/*.md`) stating what would trigger re-evaluating the decision.
 - Avoid status lines ("WIP", "next step", "uncommitted") in reference docs; put temporary state in `docs/plans/` and delete it when done.
 
 ## Multi-Developer & Parallel-Session Etiquette
 
 - Check `git status` before staging or formatting repo-wide so you do not sweep up unrelated changes.
-- Keep `AGENTS.md` and `docs/` free of machine-specific paths, personal credentials, or local hostnames.
+- Browser checks: set `AGENT_BROWSER_SESSION=<task-name>` so parallel sessions do not take over a shared browser tab.
+- One writer per page or section when parallel sessions or subagents record facts.
+- Keep `AGENTS.md` and `docs/` free of machine-specific paths, credentials, or local hostnames.

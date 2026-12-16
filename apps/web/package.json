@@ -1,5 +1,5 @@
 {
-  "name": "@starter/web",
+  "name": "@myorg/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit"
   },
   "dependencies": {
-    "@starter/shared": "workspace:",
-    "@starter/ui": "workspace:",
+    "@myorg/shared": "workspace:",
+    "@myorg/ui": "workspace:",
     "@stylexjs/stylex": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
@@ -19,7 +19,7 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@starter/config": "workspace:",
+    "@myorg/config": "workspace:",
     "@tanstack/react-query-devtools": "catalog:",
     "@tanstack/react-router-devtools": "catalog:",
     "@tanstack/router-plugin": "catalog:",

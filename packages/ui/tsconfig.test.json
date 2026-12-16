@@ -1,4 +1,4 @@
 {
-  "extends": "@starter/config/tsconfig.test.json",
+  "extends": "@myorg/config/tsconfig.test.json",
   "include": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx"]
 }

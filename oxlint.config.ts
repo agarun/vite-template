@@ -1,5 +1,6 @@
 import { defineConfig } from 'oxlint';
 import react from 'ultracite/oxlint/react';
+import tanstack from 'ultracite/oxlint/tanstack';
 
 export default defineConfig({
   $schema: './node_modules/oxlint/configuration_schema.json',
@@ -9,7 +10,7 @@ export default defineConfig({
   env: {
     builtin: true,
   },
-  extends: [react],
+  extends: [react, tanstack],
   ignorePatterns: ['**/dist/**', '**/routeTree.gen.ts', 'node_modules/**'],
   options: {
     denyWarnings: true,

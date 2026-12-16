@@ -1,4 +1,4 @@
-import { cn } from '@starter/shared';
+import { cn } from '@myorg/shared';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { createRootRouteWithContext, Link, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';

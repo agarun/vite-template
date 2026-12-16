@@ -1,4 +1,4 @@
-import { createAppViteConfig } from '@starter/config';
+import { createAppViteConfig } from '@myorg/config';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 
 export default createAppViteConfig({

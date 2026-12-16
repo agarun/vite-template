@@ -1,4 +1,4 @@
-import { createStylexPlugin } from '@starter/config';
+import { createStylexPlugin } from '@myorg/config';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 

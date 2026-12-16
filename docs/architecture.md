@@ -8,11 +8,11 @@ apps/
     src/
     tests/
 packages/
-  config/           Shared Vite config factory (@starter/config) and tsconfig bases
-  shared/           Shared utilities and pure helpers (@starter/shared)
+  config/           Shared Vite config factory (@myorg/config) and tsconfig bases
+  shared/           Shared utilities and pure helpers (@myorg/shared)
     src/
     tests/
-  ui/               Shared UI primitives built with StyleX + Base UI (@starter/ui)
+  ui/               Shared UI primitives built with StyleX + Base UI (@myorg/ui)
     src/
     tests/
 docs/

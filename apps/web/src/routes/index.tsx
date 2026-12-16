@@ -1,5 +1,5 @@
-import { Button, Dialog, DialogClose } from '@starter/ui';
-import { space } from '@starter/ui/tokens.stylex';
+import { Button, Dialog, DialogClose } from '@myorg/ui';
+import { space } from '@myorg/ui/tokens.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
