@@ -10,7 +10,7 @@ const styles = stylex.create({
   },
 });
 
-export const stackInfoQueryOptions = queryOptions({
+const stackInfoQueryOptions = queryOptions({
   queryKey: ['stack-info'],
   queryFn: () =>
     Promise.resolve({
